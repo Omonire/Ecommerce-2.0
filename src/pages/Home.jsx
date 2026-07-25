@@ -1,12 +1,13 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { products as productsAPI } from '../lib/api'
 import ProductCard from '../components/ProductCard'
 import ErrorBoundary from '../components/ErrorBoundary'
-import SideRays from '../components/SideRays'
 import { PageTransition, FadeInView, StaggerContainer, StaggerItem, MagneticButton } from '../components/Animations'
 import { ArrowRight, Sparkles, Shield, Truck, Headphones, ChevronRight, Star, Zap } from 'lucide-react'
+
+const SideRays = lazy(() => import('../components/SideRays'))
 
 const stats = [
   { value: '10K+', label: 'Products' },
@@ -34,7 +35,11 @@ export default function Home() {
   return (
     <PageTransition>
       <section className="relative overflow-hidden bg-slate-950" style={{ height: '650px' }}>
-        <ErrorBoundary fallback={null}><SideRays speed={2} rayColor1="#6366f1" rayColor2="#a855f7" intensity={1.8} spread={2.5} origin="top-right" tilt={5} saturation={1.8} blend={0.7} falloff={1.8} opacity={0.9} /></ErrorBoundary>
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={null}>
+            <SideRays speed={2} rayColor1="#6366f1" rayColor2="#a855f7" intensity={1.8} spread={2.5} origin="top-right" tilt={5} saturation={1.8} blend={0.7} falloff={1.8} opacity={0.9} />
+          </Suspense>
+        </ErrorBoundary>
         <div className="absolute inset-0 z-10 flex items-center">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div className="max-w-3xl">

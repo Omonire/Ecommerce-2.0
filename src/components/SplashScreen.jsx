@@ -1,15 +1,5 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import ErrorBoundary from './ErrorBoundary'
-import SolarFlareLoader from './SolarFlareLoader'
-
-function SplashFallback() {
-  return (
-    <div className="flex flex-col items-center justify-center gap-4">
-      <div className="w-16 h-16 rounded-full border-4 border-indigo-500/20 border-t-indigo-500 animate-spin" />
-    </div>
-  )
-}
 
 export default function SplashScreen({ onComplete }) {
   const [show, setShow] = useState(true)
@@ -18,9 +8,9 @@ export default function SplashScreen({ onComplete }) {
     const timer = setTimeout(() => {
       setShow(false)
       setTimeout(() => onComplete?.(), 600)
-    }, 2800)
+    }, 2500)
     return () => clearTimeout(timer)
-  }, [onComplete])
+  }, [])
 
   return (
     <AnimatePresence>
@@ -31,20 +21,28 @@ export default function SplashScreen({ onComplete }) {
           transition={{ duration: 0.6, ease: 'easeInOut' }}
           className="fixed inset-0 z-[99999] flex flex-col items-center justify-center bg-slate-950"
         >
-          <ErrorBoundary fallback={<SplashFallback />}>
-            <SolarFlareLoader
-              label=""
-              colors={['#6366f1', '#a855f7', '#c084fc']}
-              intensity={1.2}
-              speed={1.2}
-              minHeight={200}
+          <div className="relative w-24 h-24 mb-6">
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
+              className="absolute inset-0 rounded-full border-4 border-transparent border-t-indigo-500 border-r-purple-500"
             />
-          </ErrorBoundary>
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{ duration: 3, repeat: Infinity, ease: 'linear' }}
+              className="absolute inset-2 rounded-full border-4 border-transparent border-b-pink-500 border-l-indigo-400"
+            />
+            <motion.div
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="absolute inset-4 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 opacity-60"
+            />
+          </div>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="mt-6 text-center"
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="text-center"
           >
             <h1 className="text-3xl font-black text-white tracking-tight">
               Shop<span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Nest</span>
@@ -52,7 +50,7 @@ export default function SplashScreen({ onComplete }) {
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: '120px' }}
-              transition={{ delay: 1, duration: 1.5, ease: 'easeInOut' }}
+              transition={{ delay: 0.8, duration: 1.2, ease: 'easeInOut' }}
               className="h-0.5 bg-gradient-to-r from-indigo-500 to-purple-500 mx-auto mt-3 rounded-full"
             />
           </motion.div>
