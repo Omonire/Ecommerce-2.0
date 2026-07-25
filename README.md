@@ -1,189 +1,339 @@
-# ShopNest
+<div align="center">
 
-A white-label SaaS ecommerce platform. Merchants sign up, create a store, add products, and sell to customers — all from a single deployment.
+# 🛍️ ShopNest
 
-**Live Demo:** [Deploy your own](#deployment)  
-**Built by:** Osaiomwan Ekhator Praise, JSS 2.
+### Build Your Online Store in Minutes
+
+A white-label SaaS ecommerce platform where merchants sign up, customize their store, add products, and sell to customers — all from a single deployment.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Omonire/Ecommerce-2.0)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+<br/>
+
+**Built by Osaiomwan Ekhator Praise · JSS 2**
+
+</div>
 
 ---
 
-## Features
+## ✨ What is ShopNest?
 
-- **Multi-tenant stores** — each merchant gets their own store with slug-based URLs
-- **Product management** — CRUD, categories, images, stock tracking, ratings
-- **Order processing** — full checkout flow with customer details and shipping
-- **Coupon system** — percentage or fixed discounts with min order, max uses, expiry
-- **Store customization** — theme colors, logo, favicon, store name
-- **Seller dashboard** — analytics, revenue breakdown, top products, order management
-- **Subscription billing** — Free / Starter / Growth / Enterprise tiers via Paystack
-- **JWT authentication** — secure token-based auth via Supabase Auth + Flask API
-- **Responsive UI** — modern glass morphism design with framer-motion animations
-- **WebGL effects** — OGL side rays, Three.js splash loader, animated toasts
+ShopNest is a full-stack ecommerce platform that lets anyone create their own online store. Think Shopify, but open-source and self-deployable. Merchants get a branded storefront, product management, order tracking, coupons, analytics, and subscription billing — all powered by a serverless backend on Vercel.
 
-## Tech Stack
+## 🚀 Features
+
+<table>
+<tr>
+<td>
+
+**🏪 Multi-Tenant Stores**
+Each merchant gets a unique store with custom slug, theme, logo, and branding.
+
+</td>
+<td>
+
+**📦 Product Management**
+Full CRUD with categories, multiple images, stock tracking, and ratings.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**🛒 Checkout Flow**
+Customer details, shipping address, coupon validation, and order placement.
+
+</td>
+<td>
+
+**🏷️ Coupon Engine**
+Percentage or fixed discounts with min order, max uses, and expiry dates.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**📊 Seller Dashboard**
+Revenue analytics, order management, top products, and customer insights.
+
+</td>
+<td>
+
+**💳 Subscription Billing**
+Free / Starter / Growth / Enterprise tiers powered by Paystack.
+
+</td>
+</tr>
+<tr>
+<td>
+
+**🔐 Secure Auth**
+JWT-based authentication with Supabase Auth backend.
+
+</td>
+<td>
+
+**🎨 Premium UI**
+Glass morphism design, framer-motion animations, WebGL effects.
+
+</td>
+</tr>
+</table>
+
+## 🛠️ Tech Stack
+
+<div align="center">
 
 | Layer | Technology |
-|---|---|
-| Frontend | React 19, Vite, Tailwind CSS, Framer Motion |
-| Backend | Python Flask (Vercel serverless function) |
-| Database | Supabase PostgreSQL |
-| Auth | Supabase Auth + Flask JWT |
-| Storage | Supabase Storage |
-| Payments | Paystack (NGN) |
-| Deploy | Vercel (frontend + API) |
+|:---:|:---|
+| **Frontend** | React 19 · Vite · Tailwind CSS · Framer Motion |
+| **Backend** | Python Flask · Vercel Serverless Function |
+| **Database** | Supabase PostgreSQL |
+| **Auth** | Supabase Auth + Flask JWT |
+| **Storage** | Supabase Storage |
+| **Payments** | Paystack (NGN) |
+| **Effects** | Three.js · OGL (WebGL) |
+| **Deploy** | Vercel (Frontend + API) |
 
-## Getting Started
+</div>
+
+## ⚡ Quick Start
 
 ### Prerequisites
 
-- Node.js 18+
-- Python 3.9+
-- A [Supabase](https://supabase.com) account
-- A [Paystack](https://paystack.com) account
+- [Node.js](https://nodejs.org/) 18+
+- [Python](https://python.org/) 3.9+
+- [Supabase](https://supabase.com) account (free tier works)
+- [Paystack](https://paystack.com) account (test keys for development)
 
 ### 1. Clone & Install
 
 ```bash
 git clone https://github.com/Omonire/Ecommerce-2.0.git
 cd Ecommerce-2.0
-
-# Frontend dependencies
 npm install
-
-# Backend dependencies (for local testing)
 pip install -r requirements.txt
 ```
 
 ### 2. Environment Variables
 
-Copy the example and fill in your credentials:
-
 ```bash
 cp .env.example .env
 ```
 
-See `.env.example` for detailed instructions on where to get each value.
+Open `.env` and fill in your credentials. The file has detailed comments explaining where to get each value. See the [full environment guide](#-environment-variables) below.
 
 ### 3. Set Up Database
 
-Go to your Supabase project → SQL Editor → run the contents of:
-
-1. `migrations.sql` — creates all tables
-2. `seed.sql` — adds sample products (optional)
+1. Go to [Supabase](https://supabase.com) → Your Project → **SQL Editor**
+2. Run `migrations.sql` (creates all tables)
+3. Run `seed.sql` (adds sample products — optional)
 
 ### 4. Run Locally
 
 ```bash
-# Frontend (Vite dev server)
+# Start the frontend
 npm run dev
-
-# Backend (Flask) — optional, only needed for local API testing
-cd api
-flask run
 ```
+
+Open [http://localhost:5173](http://localhost:5173)
 
 ### 5. Deploy to Vercel
 
-See [vercel.md](vercel.md) for the full deployment guide.
-
 ```bash
-# Quick version:
-# 1. Push to GitHub
-# 2. Import on vercel.com
-# 3. Set environment variables in Project Settings
-# 4. Redeploy
+git add . && git commit -m "initial commit" && git push
 ```
 
-## Project Structure
+Then import on [vercel.com](https://vercel.com) and set environment variables. See [vercel.md](vercel.md) for the full guide.
+
+## 🔧 Environment Variables
+
+<div align="center">
+
+| Variable | Description | How to Get |
+|:---|:---|:---|
+| `DATABASE_URL` | PostgreSQL connection string | Supabase → Settings → Database → URI |
+| `SUPABASE_URL` | Supabase project URL | Supabase → Settings → API → Project URL |
+| `SUPABASE_KEY` | Supabase anon/public key | Supabase → Settings → API → anon key |
+| `SECRET_KEY` | JWT signing secret | `python -c "import secrets; print(secrets.token_hex(32))"` |
+| `PAYSTACK_SECRET_KEY` | Paystack secret API key | Paystack → Settings → API Keys |
+| `PAYSTACK_PUBLIC_KEY` | Paystack public API key | Paystack → Settings → API Keys |
+| `FRONTEND_URL` | Your Vercel deployment URL | After first deploy, copy from Vercel dashboard |
+| `VITE_API_URL` | API base path | Leave as `/api` for Vercel deployment |
+
+</div>
+
+> **Tip:** Use Paystack **test keys** (`sk_test_xxx` / `pk_test_xxx`) during development. Switch to live keys only when ready for production.
+
+## 📁 Project Structure
 
 ```
 Ecommerce-2.0/
 ├── api/
 │   ├── __init__.py
-│   └── index.py              ← Flask backend (Vercel serverless function)
+│   └── index.py                  # Flask backend (Vercel serverless)
 ├── src/
-│   ├── components/            ← Reusable UI components
-│   │   ├── Animations.jsx     ← Framer Motion wrappers
-│   │   ├── FluxToastStack.jsx ← Toast notifications
-│   │   ├── Footer.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── OptionWheel.jsx    ← Category filter wheel
-│   │   ├── ProductCard.jsx
-│   │   ├── SideRays.jsx       ← OGL WebGL hero effect
-│   │   ├── SolarFlareLoader.jsx ← Three.js splash screen
-│   │   ├── SplashScreen.jsx
-│   │   └── StarRating.jsx
+│   ├── components/
+│   │   ├── Animations.jsx        # Framer Motion wrappers
+│   │   ├── FluxToastStack.jsx    # Toast notification system
+│   │   ├── Footer.jsx            # Site footer
+│   │   ├── Navbar.jsx            # Glass morphism navbar
+│   │   ├── OptionWheel.jsx       # Category filter wheel
+│   │   ├── ProductCard.jsx       # Product card with hover effects
+│   │   ├── SideRays.jsx          # OGL WebGL hero effect
+│   │   ├── SolarFlareLoader.jsx  # Three.js splash screen
+│   │   ├── SplashScreen.jsx      # Full-page loader wrapper
+│   │   └── StarRating.jsx        # Interactive star rating
 │   ├── hooks/
-│   │   ├── useAuth.js         ← JWT auth hook
-│   │   └── useCart.jsx        ← Cart context (localStorage)
+│   │   ├── useAuth.js            # JWT authentication hook
+│   │   └── useCart.jsx           # Cart context (localStorage)
 │   ├── lib/
-│   │   └── api.js             ← Centralized Flask API client
+│   │   └── api.js                # Centralized API client
 │   ├── pages/
-│   │   ├── Auth.jsx           ← Login / signup
-│   │   ├── Cart.jsx           ← Cart + checkout
-│   │   ├── Dashboard.jsx      ← Seller dashboard
-│   │   ├── Home.jsx           ← Landing page
-│   │   ├── ProductDetail.jsx  ← Product detail + reviews
-│   │   ├── Products.jsx       ← Product grid
-│   │   └── Profile.jsx        ← User profile
+│   │   ├── Auth.jsx              # Login / Signup
+│   │   ├── Cart.jsx              # Cart + Checkout
+│   │   ├── Dashboard.jsx         # Seller Dashboard
+│   │   ├── Home.jsx              # Landing Page
+│   │   ├── ProductDetail.jsx     # Product Detail + Reviews
+│   │   ├── Products.jsx          # Product Grid
+│   │   └── Profile.jsx           # User Profile
 │   ├── App.jsx
 │   └── main.jsx
-├── .env.example               ← Environment variable template
+├── .env.example                  # Environment template
 ├── index.html
-├── migrations.sql              ← Database schema
-├── requirements.txt            ← Python dependencies
-├── seed.sql                    ← Sample product data
-├── vercel.json                 ← Vercel build config
-├── vercel.md                   ← Deployment guide
+├── migrations.sql                # Database schema
+├── requirements.txt              # Python dependencies
+├── seed.sql                      # Sample data
+├── vercel.json                   # Vercel config
+├── vercel.md                     # Deployment guide
 └── vite.config.js
 ```
 
-## API Routes
+## 📡 API Reference
 
-All routes are prefixed with `/api/` and handled by `api/index.py`.
+All routes are prefixed with `/api/` and served by `api/index.py` as a Vercel serverless function.
 
-| Method | Route | Auth | Description |
-|---|---|---|---|
-| POST | `/api/auth/signup` | No | Create account |
-| POST | `/api/auth/login` | No | Sign in |
-| GET | `/api/auth/me` | Yes | Get current user |
-| POST | `/api/stores` | Yes | Create store |
-| GET | `/api/stores/mine` | Yes | Get own store |
-| PUT | `/api/stores/mine` | Yes | Update own store |
-| GET | `/api/stores/by-slug/:slug` | No | Get store by slug |
-| GET | `/api/products` | Yes | List own products |
-| POST | `/api/products` | Yes | Create product |
-| PUT | `/api/products/:id` | Yes | Update product |
-| DELETE | `/api/products/:id` | Yes | Delete product |
-| GET | `/api/products/:id` | No | Get product detail |
-| GET | `/api/products/:id/reviews` | No | Get product reviews |
-| POST | `/api/products/:id/reviews` | Yes | Create review |
-| GET | `/api/orders` | Yes | List own orders |
-| PUT | `/api/orders/:id` | Yes | Update order status |
-| POST | `/api/orders/public/create` | No | Create customer order |
-| GET | `/api/coupons` | Yes | List own coupons |
-| POST | `/api/coupons` | Yes | Create coupon |
-| DELETE | `/api/coupons/:id` | Yes | Delete coupon |
-| GET | `/api/customers` | Yes | List store customers |
-| GET | `/api/analytics/overview` | Yes | Dashboard stats |
-| GET | `/api/analytics/revenue-by-status` | Yes | Revenue breakdown |
-| GET | `/api/analytics/top-products` | Yes | Top products |
-| GET | `/api/billing/plans` | No | List plans |
-| GET | `/api/billing/current` | Yes | Current subscription |
-| POST | `/api/billing/checkout` | Yes | Initialize Paystack payment |
-| POST | `/api/billing/webhook` | No | Paystack webhook |
-| GET | `/api/public/store/:slug/products` | No | Storefront products |
-| POST | `/api/public/store/:slug/validate-coupon` | No | Validate coupon |
+<details>
+<summary><strong>🔐 Authentication</strong></summary>
 
-## Subscription Tiers
+| Method | Route | Description |
+|:---:|:---|:---|
+| `POST` | `/api/auth/signup` | Create account |
+| `POST` | `/api/auth/login` | Sign in |
+| `GET` | `/api/auth/me` | Get current user |
+
+</details>
+
+<details>
+<summary><strong>🏪 Stores</strong></summary>
+
+| Method | Route | Description |
+|:---:|:---|:---|
+| `POST` | `/api/stores` | Create store |
+| `GET` | `/api/stores/mine` | Get own store |
+| `PUT` | `/api/stores/mine` | Update own store |
+| `GET` | `/api/stores/by-slug/:slug` | Get store by slug |
+
+</details>
+
+<details>
+<summary><strong>📦 Products</strong></summary>
+
+| Method | Route | Description |
+|:---:|:---|:---|
+| `GET` | `/api/products` | List own products |
+| `POST` | `/api/products` | Create product |
+| `GET` | `/api/products/:id` | Get product detail |
+| `PUT` | `/api/products/:id` | Update product |
+| `DELETE` | `/api/products/:id` | Delete product |
+
+</details>
+
+<details>
+<summary><strong>⭐ Reviews</strong></summary>
+
+| Method | Route | Description |
+|:---:|:---|:---|
+| `GET` | `/api/products/:id/reviews` | Get product reviews |
+| `POST` | `/api/products/:id/reviews` | Create review |
+
+</details>
+
+<details>
+<summary><strong>🛒 Orders</strong></summary>
+
+| Method | Route | Description |
+|:---:|:---|:---|
+| `GET` | `/api/orders` | List own orders |
+| `PUT` | `/api/orders/:id` | Update order status |
+| `POST` | `/api/orders/public/create` | Create customer order |
+
+</details>
+
+<details>
+<summary><strong>🏷️ Coupons</strong></summary>
+
+| Method | Route | Description |
+|:---:|:---|:---|
+| `GET` | `/api/coupons` | List own coupons |
+| `POST` | `/api/coupons` | Create coupon |
+| `DELETE` | `/api/coupons/:id` | Delete coupon |
+
+</details>
+
+<details>
+<summary><strong>📊 Analytics</strong></summary>
+
+| Method | Route | Description |
+|:---:|:---|:---|
+| `GET` | `/api/analytics/overview` | Dashboard stats |
+| `GET` | `/api/analytics/revenue-by-status` | Revenue breakdown |
+| `GET` | `/api/analytics/top-products` | Top products |
+| `GET` | `/api/customers` | List store customers |
+
+</details>
+
+<details>
+<summary><strong>💳 Billing</strong></summary>
+
+| Method | Route | Description |
+|:---:|:---|:---|
+| `GET` | `/api/billing/plans` | List plans |
+| `GET` | `/api/billing/current` | Current subscription |
+| `POST` | `/api/billing/checkout` | Initialize Paystack payment |
+| `POST` | `/api/billing/webhook` | Paystack webhook |
+
+</details>
+
+<details>
+<summary><strong>🌐 Public Storefront</strong></summary>
+
+| Method | Route | Description |
+|:---:|:---|:---|
+| `GET` | `/api/public/store/:slug/products` | Store products |
+| `POST` | `/api/public/store/:slug/validate-coupon` | Validate coupon |
+
+</details>
+
+## 💰 Subscription Tiers
 
 | Plan | Price | Products | Coupons | Platform Fee |
-|---|---|---|---|---|
-| Free | $0/mo | 25 | 3 | 5% |
-| Starter | ₦1,900/mo | 100 | 20 | 3% |
-| Growth | ₦4,900/mo | 500 | Unlimited | 1.5% |
-| Enterprise | ₦9,900/mo | Unlimited | Unlimited | 0% |
+|:---|:---|:---:|:---:|:---:|
+| **Free** | $0/mo | 25 | 3 | 5% |
+| **Starter** | ₦1,900/mo | 100 | 20 | 3% |
+| **Growth** | ₦4,900/mo | 500 | ∞ | 1.5% |
+| **Enterprise** | ₦9,900/mo | ∞ | ∞ | 0% |
 
-## License
+## 📄 License
 
-MIT
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+---
+
+<div align="center">
+
+**Made with ❤️ by Osaiomwan Ekhator Praise**
+
+</div>
