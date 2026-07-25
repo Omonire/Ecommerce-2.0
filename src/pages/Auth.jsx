@@ -3,7 +3,7 @@ import { useAuth } from '../hooks/useAuth'
 import { useToast } from '../components/FluxToastStack'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { LogIn, UserPlus, Mail, Lock, ArrowRight, Eye, EyeOff } from 'lucide-react'
+import { Eye, EyeOff } from 'lucide-react'
 import { PageTransition, FadeInView } from '../components/Animations'
 
 export default function Auth() {
@@ -20,89 +20,64 @@ export default function Auth() {
     e.preventDefault()
     setLoading(true)
     const { error } = isSignUp ? await signUp(email, password) : await signIn(email, password)
-    if (error) {
-      toastError('Authentication failed', error.message)
-    } else {
-      success(isSignUp ? 'Account created!' : 'Welcome back!', isSignUp ? 'Your account is ready.' : 'You have been signed in.')
-      navigate('/')
-    }
+    if (error) { toastError('Authentication failed', error.message) }
+    else { success(isSignUp ? 'Account created!' : 'Welcome back!', isSignUp ? 'Your account is ready.' : 'You have been signed in.'); navigate('/') }
     setLoading(false)
   }
 
   return (
     <PageTransition>
-      <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md">
+      <div className="min-h-[80vh] flex items-center justify-center px-5 py-12">
+        <div className="w-full max-w-[400px]">
           <FadeInView>
             <div className="text-center mb-8">
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-                className="text-3xl font-black text-slate-900 mb-2"
-              >
+              <h1 className="text-[32px] font-bold text-[#1d1d1f] tracking-[-0.03em] mb-1">
                 {isSignUp ? 'Create your account' : 'Welcome back'}
-              </motion.h1>
-              <p className="text-slate-500">
+              </h1>
+              <p className="text-sm text-[#6e6e73]">
                 {isSignUp ? 'Join ShopNest and start selling' : 'Sign in to your account'}
               </p>
             </div>
           </FadeInView>
 
           <FadeInView delay={0.15}>
-            <motion.div
-              whileHover={{ boxShadow: '0 20px 60px rgba(0,0,0,0.08)' }}
-              className="bg-white rounded-3xl border border-slate-100 shadow-lg shadow-slate-100/50 p-8"
-            >
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>
-                  <label className="block text-sm font-bold text-slate-700 mb-2">Email</label>
+            <div className="bg-[#f5f5f7] rounded-3xl p-8">
+              <form onSubmit={handleSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-[11px] font-medium text-[#6e6e73] uppercase tracking-wider mb-1.5">Email</label>
+                  <input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="you@example.com" className="w-full px-4 py-3 bg-white border border-[#d2d2d7]/60 rounded-xl text-sm focus:ring-2 focus:ring-[#0071e3] outline-none transition-all placeholder:text-[#86868b]" />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-medium text-[#6e6e73] uppercase tracking-wider mb-1.5">Password</label>
                   <div className="relative">
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                    <input type="email" value={email} onChange={e => setEmail(e.target.value)} required placeholder="you@example.com" className="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400" />
-                  </div>
-                </motion.div>
-                <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }}>
-                  <label className="block text-sm font-bold text-slate-700 mb-2">Password</label>
-                  <div className="relative">
-                    <Lock className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
-                    <input type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required minLength={6} placeholder="Min 6 characters" className="w-full pl-12 pr-12 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all placeholder:text-slate-400" />
-                    <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-                      {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                    <input type={showPassword ? 'text' : 'password'} value={password} onChange={e => setPassword(e.target.value)} required minLength={6} placeholder="Min 6 characters" className="w-full px-4 py-3 bg-white border border-[#d2d2d7]/60 rounded-xl text-sm focus:ring-2 focus:ring-[#0071e3] outline-none transition-all placeholder:text-[#86868b] pr-10" />
+                    <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-3 top-1/2 -translate-y-1/2 text-[#86868b] hover:text-[#6e6e73] transition-colors">
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
                   </div>
-                </motion.div>
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
-                  <motion.button
-                    type="submit"
-                    disabled={loading}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-3.5 rounded-xl font-bold hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50 transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-500/25"
-                  >
-                    {loading ? (
-                      <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    ) : (
-                      <>
-                        {isSignUp ? <><UserPlus className="w-4 h-4" /> Create Account</> : <><LogIn className="w-4 h-4" /> Sign In</>}
-                      </>
-                    )}
-                  </motion.button>
-                </motion.div>
+                </div>
+                <motion.button
+                  type="submit"
+                  disabled={loading}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full bg-[#0071e3] text-white py-3 rounded-xl text-sm font-medium hover:bg-[#0077ED] disabled:opacity-40 transition-all flex items-center justify-center gap-2 mt-2"
+                >
+                  {loading ? (
+                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  ) : (
+                    isSignUp ? 'Create Account' : 'Sign In'
+                  )}
+                </motion.button>
               </form>
-            </motion.div>
+            </div>
           </FadeInView>
 
           <FadeInView delay={0.3}>
-            <p className="text-center mt-6 text-sm text-slate-500">
+            <p className="text-center mt-5 text-sm text-[#6e6e73]">
               {isSignUp ? 'Already have an account?' : "Don't have an account?"}{' '}
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                onClick={() => setIsSignUp(!isSignUp)}
-                className="text-indigo-600 font-bold hover:text-indigo-700 transition-colors"
-              >
+              <button onClick={() => setIsSignUp(!isSignUp)} className="text-[#0071e3] font-medium hover:underline">
                 {isSignUp ? 'Sign in' : 'Sign up'}
-              </motion.button>
+              </button>
             </p>
           </FadeInView>
         </div>

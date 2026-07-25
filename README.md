@@ -11,7 +11,7 @@ A white-label SaaS ecommerce platform where merchants sign up, customize their s
 
 <br/>
 
-**Built by Osaiomwan Ekhator Praise · JSS 2**
+**Built by [Omonire](https://github.com/omonire)**
 
 </div>
 
@@ -334,6 +334,6 @@ This project is licensed under the MIT License — see the [LICENSE](LICENSE) fi
 
 <div align="center">
 
-**Made with ❤️ by Osaiomwan Ekhator Praise**
+**Made with ❤️ by [Omonire](https://github.com/omonire)**
 
 </div>

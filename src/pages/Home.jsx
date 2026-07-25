@@ -3,9 +3,8 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { products as productsAPI } from '../lib/api'
 import ProductCard from '../components/ProductCard'
-import ErrorBoundary from '../components/ErrorBoundary'
 import { PageTransition, FadeInView, StaggerContainer, StaggerItem, MagneticButton } from '../components/Animations'
-import { ArrowRight, Sparkles, Shield, Truck, Headphones, ChevronRight, Star, Zap } from 'lucide-react'
+import { ArrowRight, Zap } from 'lucide-react'
 
 const SideRays = lazy(() => import('../components/SideRays'))
 
@@ -13,16 +12,16 @@ const stats = [
   { value: '10K+', label: 'Products' },
   { value: '5K+', label: 'Sellers' },
   { value: '50K+', label: 'Happy Customers' },
-  { value: '4.9', label: 'Avg Rating', icon: Star },
+  { value: '4.9', label: 'Avg Rating' },
 ]
 
 const categories = [
-  { name: 'Electronics', emoji: '💻', color: 'from-blue-500 to-cyan-400' },
-  { name: 'Audio', emoji: '🎧', color: 'from-purple-500 to-pink-400' },
-  { name: 'Fashion', emoji: '👟', color: 'from-orange-500 to-amber-400' },
-  { name: 'Home', emoji: '🏠', color: 'from-emerald-500 to-teal-400' },
-  { name: 'Sports', emoji: '⚽', color: 'from-red-500 to-rose-400' },
-  { name: 'Beauty', emoji: '✨', color: 'from-pink-500 to-fuchsia-400' },
+  { name: 'Electronics', emoji: '💻' },
+  { name: 'Audio', emoji: '🎧' },
+  { name: 'Fashion', emoji: '👟' },
+  { name: 'Home', emoji: '🏠' },
+  { name: 'Sports', emoji: '⚽' },
+  { name: 'Beauty', emoji: '✨' },
 ]
 
 export default function Home() {
@@ -34,34 +33,37 @@ export default function Home() {
 
   return (
     <PageTransition>
-      <section className="relative overflow-hidden bg-slate-950" style={{ height: '650px' }}>
-        <ErrorBoundary fallback={null}>
-          <Suspense fallback={null}>
-            <SideRays speed={2} rayColor1="#6366f1" rayColor2="#a855f7" intensity={1.8} spread={2.5} origin="top-right" tilt={5} saturation={1.8} blend={0.7} falloff={1.8} opacity={0.9} />
-          </Suspense>
-        </ErrorBoundary>
-        <div className="absolute inset-0 z-10 flex items-center">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-            <div className="max-w-3xl">
-              <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 20, delay: 0.1 }} className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/10 rounded-full px-5 py-2 mb-8">
-                <Zap className="w-4 h-4 text-amber-400" />
-                <span className="text-sm text-white/80 font-medium">New collections dropping weekly</span>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-[#f5f5f7]" style={{ minHeight: '600px' }}>
+        <div className="absolute inset-0 z-0">
+          <ErrorBoundaryWebGL>
+            <Suspense fallback={null}>
+              <SideRays speed={2} rayColor1="#0071e3" rayColor2="#5856d6" intensity={1.2} spread={2} origin="top-right" tilt={5} saturation={1.2} blend={0.5} falloff={2} opacity={0.6} />
+            </Suspense>
+          </ErrorBoundaryWebGL>
+        </div>
+        <div className="relative z-10 flex items-center" style={{ minHeight: '600px' }}>
+          <div className="max-w-[1200px] mx-auto px-5 sm:px-8 w-full">
+            <div className="max-w-2xl">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1, ease: [0.28, 0.11, 0.32, 1] }} className="inline-flex items-center gap-1.5 bg-[#0071e3]/10 rounded-full px-3 py-1 mb-6">
+                <Zap className="w-3 h-3 text-[#0071e3]" />
+                <span className="text-[11px] font-medium text-[#0071e3]">New collections dropping weekly</span>
               </motion.div>
-              <motion.h1 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 20, delay: 0.2 }} className="text-5xl sm:text-6xl lg:text-8xl font-black text-white leading-[0.95] tracking-tight mb-6">
+              <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, delay: 0.2, ease: [0.28, 0.11, 0.32, 1] }} className="text-[52px] sm:text-[68px] lg:text-[80px] font-bold text-[#1d1d1f] leading-[1.05] tracking-[-0.03em] mb-5">
                 Build your store.<br />
-                <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Sell anything.</span>
+                <span className="text-[#0071e3]">Sell anything.</span>
               </motion.h1>
-              <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 20, delay: 0.35 }} className="text-lg sm:text-xl text-slate-400 mb-10 max-w-xl leading-relaxed">
+              <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.35, ease: [0.28, 0.11, 0.32, 1] }} className="text-lg text-[#6e6e73] mb-8 max-w-lg leading-relaxed">
                 ShopNest gives you a beautiful online store in minutes. Add products, customize your theme, and start selling — all in one place.
               </motion.p>
-              <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ type: 'spring', stiffness: 200, damping: 20, delay: 0.5 }} className="flex flex-wrap gap-4">
+              <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.5, ease: [0.28, 0.11, 0.32, 1] }} className="flex flex-wrap gap-3">
                 <Link to="/auth">
-                  <MagneticButton className="inline-flex items-center gap-2 bg-white text-slate-900 px-8 py-4 rounded-2xl font-bold text-base hover:bg-slate-100 transition-colors shadow-lg shadow-white/10">
-                    Start Selling <ArrowRight className="w-5 h-5" />
+                  <MagneticButton className="inline-flex items-center gap-2 bg-[#0071e3] text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#0077ED] transition-colors">
+                    Start Selling <ArrowRight className="w-4 h-4" />
                   </MagneticButton>
                 </Link>
                 <Link to="/products">
-                  <MagneticButton className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 text-white px-8 py-4 rounded-2xl font-bold text-base hover:bg-white/20 transition-colors">
+                  <MagneticButton className="inline-flex items-center gap-2 bg-[#1d1d1f] text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#1d1d1f]/80 transition-colors">
                     Browse Products
                   </MagneticButton>
                 </Link>
@@ -69,121 +71,93 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="absolute inset-0 z-[2] pointer-events-none overflow-hidden">
-          {[...Array(6)].map((_, i) => (
-            <motion.div key={i} className="absolute w-1 h-1 rounded-full bg-white/20" style={{ left: `${15 + i * 15}%`, top: `${20 + (i % 3) * 25}%` }} animate={{ y: [-20, 20, -20], opacity: [0.2, 0.6, 0.2] }} transition={{ duration: 3 + i * 0.5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }} />
-          ))}
-        </div>
       </section>
 
-      <section className="bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 divide-x divide-slate-100">
+      {/* Stats */}
+      <section className="bg-white border-b border-[#d2d2d7]/40">
+        <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+          <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 divide-x divide-[#d2d2d7]/40">
             {stats.map((stat, i) => (
-              <StaggerItem key={i} className="py-6 px-4 text-center">
-                <div className="flex items-center justify-center gap-1">
-                  <span className="text-2xl font-black text-slate-900">{stat.value}</span>
-                  {stat.icon && <Star className="w-5 h-5 fill-amber-400 text-amber-400" />}
-                </div>
-                <p className="text-sm text-slate-500 mt-1">{stat.label}</p>
+              <StaggerItem key={i} className="py-6 px-5 text-center">
+                <span className="text-xl font-semibold text-[#1d1d1f] tracking-[-0.02em]">{stat.value}</span>
+                <p className="text-xs text-[#6e6e73] mt-0.5">{stat.label}</p>
               </StaggerItem>
             ))}
           </StaggerContainer>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      {/* Categories */}
+      <section className="max-w-[1200px] mx-auto px-5 sm:px-8 py-16 sm:py-20">
         <FadeInView>
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900">Shop by Category</h2>
-              <p className="text-slate-500 mt-1">Find what you're looking for</p>
-            </div>
-            <Link to="/products" className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700">
-              View all <ChevronRight className="w-4 h-4" />
-            </Link>
-          </div>
+          <h2 className="text-[32px] sm:text-[40px] font-bold text-[#1d1d1f] tracking-[-0.03em] text-center mb-2">Shop by Category</h2>
+          <p className="text-[#6e6e73] text-center mb-10 text-sm">Find what you're looking for</p>
         </FadeInView>
-        <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {categories.map((cat, i) => (
             <StaggerItem key={i}>
               <Link to="/products">
-                <motion.div whileHover={{ y: -6, scale: 1.02 }} whileTap={{ scale: 0.97 }} className="bg-white rounded-2xl border border-slate-100 p-5 text-center cursor-pointer group hover:shadow-xl hover:border-slate-200 transition-shadow">
-                  <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${cat.color} flex items-center justify-center text-2xl mx-auto mb-3 group-hover:scale-110 transition-transform`}>{cat.emoji}</div>
-                  <span className="text-sm font-semibold text-slate-700">{cat.name}</span>
-                </motion.div>
+                <div className="bg-[#f5f5f7] rounded-2xl p-6 text-center cursor-pointer hover:bg-[#e8e8ed] transition-colors duration-300">
+                  <span className="text-3xl mb-3 block">{cat.emoji}</span>
+                  <span className="text-xs font-medium text-[#1d1d1f]">{cat.name}</span>
+                </div>
               </Link>
             </StaggerItem>
           ))}
         </StaggerContainer>
       </section>
 
-      <section className="bg-white border-y border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { icon: Truck, title: 'Free Shipping', desc: 'On orders over $50', color: 'text-blue-500 bg-blue-50' },
-              { icon: Shield, title: 'Secure Payment', desc: '100% protected checkout', color: 'text-emerald-500 bg-emerald-50' },
-              { icon: Headphones, title: '24/7 Support', desc: 'Always here to help', color: 'text-purple-500 bg-purple-50' },
-              { icon: Sparkles, title: 'Curated Quality', desc: 'Hand-picked products', color: 'text-amber-500 bg-amber-50' },
-            ].map((item, i) => (
-              <StaggerItem key={i} className="flex items-center gap-4">
-                <motion.div whileHover={{ rotate: 10, scale: 1.1 }} className={`w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${item.color}`}><item.icon className="w-6 h-6" /></motion.div>
-                <div><p className="text-sm font-bold text-slate-900">{item.title}</p><p className="text-xs text-slate-500">{item.desc}</p></div>
-              </StaggerItem>
-            ))}
-          </StaggerContainer>
-        </div>
-      </section>
-
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      {/* Featured Products */}
+      <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-16 sm:pb-20">
         <FadeInView>
-          <div className="flex items-end justify-between mb-10">
-            <div>
-              <h2 className="text-2xl sm:text-3xl font-black text-slate-900">Featured Products</h2>
-              <p className="text-slate-500 mt-1">Handpicked for you</p>
-            </div>
-            <Link to="/products" className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 hover:text-indigo-700">
-              View all <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+          <h2 className="text-[32px] sm:text-[40px] font-bold text-[#1d1d1f] tracking-[-0.03em] text-center mb-2">Featured Products</h2>
+          <p className="text-[#6e6e73] text-center mb-10 text-sm">Handpicked for you</p>
         </FadeInView>
         {featured.length > 0 ? (
-          <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+          <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8">
             {featured.map(product => (
               <StaggerItem key={product.id}><ProductCard product={product} /></StaggerItem>
             ))}
           </StaggerContainer>
         ) : (
-          <FadeInView>
-            <div className="text-center py-24 bg-white rounded-2xl border border-slate-100">
-              <Sparkles className="w-12 h-12 text-slate-200 mx-auto mb-4" />
-              <h3 className="text-lg font-semibold text-slate-900 mb-1">No products yet</h3>
-              <p className="text-slate-500">Be the first seller on ShopNest!</p>
-            </div>
-          </FadeInView>
+          <div className="text-center py-24">
+            <p className="text-[#6e6e73]">No products yet. Be the first seller on ShopNest!</p>
+          </div>
         )}
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      {/* CTA */}
+      <section className="max-w-[1200px] mx-auto px-5 sm:px-8 pb-20">
         <FadeInView>
-          <motion.div whileHover={{ scale: 1.01 }} className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 p-8 sm:p-12 text-white">
-            <div className="absolute inset-0 opacity-20">
-              <div className="absolute -top-20 -right-20 w-64 h-64 bg-white rounded-full blur-3xl" />
-              <div className="absolute -bottom-20 -left-20 w-64 h-64 bg-white rounded-full blur-3xl" />
-            </div>
-            <div className="relative z-10 max-w-xl">
-              <h2 className="text-3xl sm:text-4xl font-black mb-4">Start Selling Today</h2>
-              <p className="text-white/80 mb-8 text-lg">Create your online store in minutes. List products and reach customers worldwide.</p>
+          <div className="relative overflow-hidden rounded-3xl bg-[#1d1d1f] p-10 sm:p-14 text-white">
+            <div className="relative z-10 max-w-lg">
+              <h2 className="text-[32px] sm:text-[40px] font-bold mb-3 tracking-[-0.03em] leading-tight">Start Selling Today</h2>
+              <p className="text-[#a1a1a6] mb-8 text-sm leading-relaxed">Create your online store in minutes. List products and reach customers worldwide.</p>
               <Link to="/auth">
-                <MagneticButton className="inline-flex items-center gap-2 bg-white text-slate-900 px-8 py-4 rounded-2xl font-bold hover:bg-slate-100 transition-colors shadow-lg">
-                  Get Started <ArrowRight className="w-5 h-5" />
+                <MagneticButton className="inline-flex items-center gap-2 bg-[#0071e3] text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-[#0077ED] transition-colors">
+                  Get Started <ArrowRight className="w-4 h-4" />
                 </MagneticButton>
               </Link>
             </div>
-          </motion.div>
+            <div className="absolute -top-20 -right-20 w-72 h-72 bg-[#0071e3]/20 rounded-full blur-3xl" />
+            <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-[#5856d6]/20 rounded-full blur-3xl" />
+          </div>
         </FadeInView>
       </section>
     </PageTransition>
   )
+}
+
+function ErrorBoundaryWebGL({ children }) {
+  const [error, setError] = useState(false)
+  if (error) return null
+  return <ErrorBoundaryImpl onError={() => setError(true)}>{children}</ErrorBoundaryImpl>
+}
+
+import { Component } from 'react'
+class ErrorBoundaryImpl extends Component {
+  state = { error: false }
+  static getDerivedStateFromError() { return { error: true } }
+  componentDidCatch() { this.props.onError?.() }
+  render() { return this.state.error ? null : this.props.children }
 }
