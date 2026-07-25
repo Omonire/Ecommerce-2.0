@@ -1,37 +1,66 @@
-import { useState, useEffect } from 'react'
-import { supabase } from '../lib/supabase'
+import { useState, useEffect, useCallback } from 'react'
+import { auth, stores } from '../lib/api'
 
 export function useAuth() {
   const [user, setUser] = useState(null)
+  const [store, setStore] = useState(null)
   const [loading, setLoading] = useState(true)
 
-  useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setUser(session?.user ?? null)
+  const loadUser = useCallback(async () => {
+    if (!auth.isAuthenticated()) {
       setLoading(false)
-    })
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null)
-    })
-
-    return () => subscription.unsubscribe()
+      return
+    }
+    try {
+      const data = await auth.me()
+      setUser({ id: data.id })
+      if (data.store) setStore(data.store)
+    } catch {
+      auth.logout()
+    }
+    setLoading(false)
   }, [])
 
-  const signUp = async (email, password) => {
-    const { data, error } = await supabase.auth.signUp({ email, password })
-    return { data, error }
+  useEffect(() => {
+    loadUser()
+  }, [loadUser])
+
+  const signUp = async (email, password, name) => {
+    try {
+      const data = await auth.signup(email, password, name || email.split('@')[0])
+      setUser({ id: data.user.id, email: data.user.email })
+      return { data, error: null }
+    } catch (error) {
+      return { data: null, error: { message: error.message } }
+    }
   }
 
   const signIn = async (email, password) => {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-    return { data, error }
+    try {
+      const data = await auth.login(email, password)
+      setUser({ id: data.user.id, email: data.user.email })
+      if (data.store) setStore(data.store)
+      return { data, error: null }
+    } catch (error) {
+      return { data: null, error: { message: error.message } }
+    }
   }
 
   const signOut = async () => {
-    const { error } = await supabase.auth.signOut()
-    return { error }
+    auth.logout()
+    setUser(null)
+    setStore(null)
   }
 
-  return { user, loading, signUp, signIn, signOut }
+  const refreshStore = async () => {
+    if (!auth.isAuthenticated()) return
+    try {
+      const data = await stores.mine()
+      setStore(data)
+    } catch {
+      setStore(null)
+    }
+  }
+
+  return { user, store, loading, signUp, signIn, signOut, refreshStore }
 }

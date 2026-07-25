@@ -20,7 +20,7 @@ export default function Navbar() {
             <motion.div whileHover={{ rotate: 10, scale: 1.1 }} className="w-9 h-9 bg-slate-900 rounded-xl flex items-center justify-center transition-transform">
               <Store className="w-5 h-5 text-white" />
             </motion.div>
-            <span className="text-lg font-black tracking-tight text-slate-900">PraiseEkhator</span>
+            <span className="text-lg font-black tracking-tight text-slate-900">ShopNest</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">

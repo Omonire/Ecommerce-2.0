@@ -44,7 +44,7 @@ export default function Auth() {
                 {isSignUp ? 'Create your account' : 'Welcome back'}
               </motion.h1>
               <p className="text-slate-500">
-                {isSignUp ? 'Join PraiseEkhator and start selling' : 'Sign in to your account'}
+                {isSignUp ? 'Join ShopNest and start selling' : 'Sign in to your account'}
               </p>
             </div>
           </FadeInView>

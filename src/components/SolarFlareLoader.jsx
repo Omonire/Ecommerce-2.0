@@ -105,7 +105,7 @@ function SolarFlareScene({ colors, intensity, speed, prefersReducedMotion }) {
 }
 
 export default function SolarFlareLoader({
-  label = "Loading PraiseEkhator",
+  label = "Loading ShopNest",
   colors = ["#f97316", "#fb923c", "#fed7aa"],
   intensity = 1,
   speed = 1,

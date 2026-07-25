@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { supabase } from '../lib/supabase'
+import { products as productsAPI } from '../lib/api'
 import ProductCard from '../components/ProductCard'
 import { Search, X, SlidersHorizontal } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -7,7 +7,6 @@ import { PageTransition, FadeInView, StaggerContainer, StaggerItem } from '../co
 
 export default function Products() {
   const [products, setProducts] = useState([])
-  const [categories, setCategories] = useState([])
   const [search, setSearch] = useState('')
   const [loading, setLoading] = useState(true)
   const [category, setCategory] = useState('All')
@@ -15,20 +14,24 @@ export default function Products() {
   const [priceRange, setPriceRange] = useState(1000)
   const [minRating, setMinRating] = useState(0)
   const [showFilters, setShowFilters] = useState(false)
+  const [total, setTotal] = useState(0)
 
   useEffect(() => {
-    Promise.all([
-      supabase.from('products').select('*').order('created_at', { ascending: false }),
-      supabase.from('categories').select('*').order('sort_order')
-    ]).then(([p, c]) => {
-      setProducts(p.data || [])
-      setCategories(c.data || [])
-      setLoading(false)
-    })
+    fetchProducts()
   }, [])
 
+  const fetchProducts = async () => {
+    setLoading(true)
+    try {
+      const data = await productsAPI.list({ page: 1 })
+      setProducts(data.products || [])
+      setTotal(data.total || 0)
+    } catch { setProducts([]) }
+    setLoading(false)
+  }
+
   let filtered = products.filter(p => {
-    const matchSearch = !search || p.name?.toLowerCase().includes(search.toLowerCase()) || p.description?.toLowerCase().includes(search.toLowerCase()) || p.seller_name?.toLowerCase().includes(search.toLowerCase())
+    const matchSearch = !search || p.name?.toLowerCase().includes(search.toLowerCase()) || p.description?.toLowerCase().includes(search.toLowerCase())
     const matchCategory = category === 'All' || p.category === category
     const matchPrice = p.price <= priceRange
     const matchRating = !minRating || (p.rating_avg || 0) >= minRating
@@ -40,7 +43,7 @@ export default function Products() {
   else if (sortBy === 'price-high') filtered.sort((a, b) => b.price - a.price)
   else if (sortBy === 'rating') filtered.sort((a, b) => (b.rating_avg || 0) - (a.rating_avg || 0))
 
-  const allCategories = ['All', ...categories.map(c => c.name)]
+  const allCategories = ['All', ...new Set(products.map(p => p.category).filter(Boolean))]
 
   return (
     <PageTransition>
@@ -59,13 +62,7 @@ export default function Products() {
 
         <AnimatePresence>
           {showFilters && (
-            <motion.div
-              initial={{ opacity: 0, height: 0, marginBottom: 0 }}
-              animate={{ opacity: 1, height: 'auto', marginBottom: 24 }}
-              exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              className="overflow-hidden"
-            >
+            <motion.div initial={{ opacity: 0, height: 0, marginBottom: 0 }} animate={{ opacity: 1, height: 'auto', marginBottom: 24 }} exit={{ opacity: 0, height: 0, marginBottom: 0 }} transition={{ type: 'spring', stiffness: 300, damping: 30 }} className="overflow-hidden">
               <div className="bg-white rounded-2xl border border-slate-100 p-6 shadow-lg shadow-slate-100/50">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                   <div>
@@ -135,10 +132,8 @@ export default function Products() {
           </StaggerContainer>
         ) : filtered.length > 0 ? (
           <StaggerContainer className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-            {filtered.map((product) => (
-              <StaggerItem key={product.id}>
-                <ProductCard product={product} />
-              </StaggerItem>
+            {filtered.map(product => (
+              <StaggerItem key={product.id}><ProductCard product={product} /></StaggerItem>
             ))}
           </StaggerContainer>
         ) : (

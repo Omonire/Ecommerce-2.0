@@ -11,10 +11,10 @@ export default function Footer() {
               <div className="w-8 h-8 bg-slate-900 rounded-lg flex items-center justify-center">
                 <Store className="w-4 h-4 text-white" />
               </div>
-              <span className="font-bold text-slate-900">PraiseEkhator</span>
+              <span className="font-bold text-slate-900">ShopNest</span>
             </Link>
             <p className="text-sm text-slate-500 leading-relaxed">
-              A curated marketplace of premium products from independent sellers.
+              A beautiful online store builder for independent sellers.
             </p>
           </div>
           <div>
@@ -42,7 +42,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-slate-100 mt-8 pt-8 text-center text-sm text-slate-400 space-y-1">
-          <p>&copy; 2026 PraiseEkhator. All rights reserved.</p>
+          <p>&copy; 2026 ShopNest. All rights reserved.</p>
           <p className="text-slate-500 font-medium">Built by Osaiomwan Ekhator Praise, JSS 2.</p>
         </div>
       </div>

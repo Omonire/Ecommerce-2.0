@@ -1,11 +1,11 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useAuth } from '../hooks/useAuth'
 import { useCart } from '../hooks/useCart'
 import { useToast } from '../components/FluxToastStack'
-import { supabase } from '../lib/supabase'
-import { Trash2, Minus, Plus, ShoppingBag, ArrowLeft, ArrowRight, CheckCircle2, Tag, X } from 'lucide-react'
+import { publicAPI } from '../lib/api'
+import { Trash2, Minus, Plus, ShoppingBag, ArrowLeft, ArrowRight, Tag, X } from 'lucide-react'
 import { PageTransition, FadeInView, StaggerContainer, StaggerItem } from '../components/Animations'
 
 export default function Cart() {
@@ -19,19 +19,24 @@ export default function Cart() {
   const [appliedCoupon, setAppliedCoupon] = useState(null)
   const [shippingAddress, setShippingAddress] = useState({ street: '', city: '', state: '', zip: '' })
   const [showCheckout, setShowCheckout] = useState(false)
+  const [customerEmail, setCustomerEmail] = useState('')
+  const [customerName, setCustomerName] = useState('')
+  const [customerPhone, setCustomerPhone] = useState('')
 
   const applyCoupon = async () => {
     if (!couponCode.trim()) return
     setCouponError('')
-    const { data } = await supabase.from('coupons').select('*').eq('code', couponCode.toUpperCase()).eq('active', true).single()
-    if (!data) { setCouponError('Invalid coupon code'); return }
-    if (data.max_uses && data.used_count >= data.max_uses) { setCouponError('Fully redeemed'); return }
-    if (data.expires_at && new Date(data.expires_at) < new Date()) { setCouponError('Expired'); return }
-    if (cartTotal < data.min_order) { setCouponError(`Min order: $${data.min_order}`); return }
-    let disc = data.discount_type === 'percentage' ? cartTotal * (data.discount_value / 100) : Math.min(data.discount_value, cartTotal)
-    setDiscount(disc)
-    setAppliedCoupon(data)
-    success('Coupon applied', `${data.code} — $${disc.toFixed(2)} discount`)
+    try {
+      const storeSlug = cart[0]?.store_slug || cart[0]?.store_id || ''
+      const result = await publicAPI.validateCoupon(storeSlug, couponCode, cartTotal)
+      if (result.valid) {
+        setDiscount(result.discount)
+        setAppliedCoupon(result)
+        success('Coupon applied', `${result.code} — $${result.discount.toFixed(2)} discount`)
+      }
+    } catch (err) {
+      setCouponError(err.message || 'Invalid coupon code')
+    }
   }
 
   const removeCoupon = () => { setDiscount(0); setAppliedCoupon(null); setCouponCode('') }
@@ -39,14 +44,30 @@ export default function Cart() {
   const handleCheckout = async () => {
     if (!user) { toastError('Sign in required', 'Please sign in to checkout'); return }
     setLoading(true)
-    const { error } = await supabase.from('orders').insert({
-      user_id: user.id, items: cart, subtotal: cartTotal, discount,
-      total: cartTotal - discount + (cartTotal - discount > 50 ? 0 : 9.99),
-      coupon_code: appliedCoupon?.code, status: 'pending', shipping_address: shippingAddress
-    })
-    if (appliedCoupon) await supabase.from('coupons').update({ used_count: appliedCoupon.used_count + 1 }).eq('id', appliedCoupon.id)
-    if (error) { toastError('Checkout failed', error.message) }
-    else { clearCart(); success('Order placed!', 'Your order has been confirmed.'); setShowCheckout(false) }
+    try {
+      const storeId = cart[0]?.store_id
+      if (!storeId) { toastError('Error', 'No store associated with cart items'); setLoading(false); return }
+      await publicAPI.createOrder({
+        store_id: storeId,
+        email: customerEmail || user.email,
+        name: customerName,
+        phone: customerPhone,
+        items: cart.map(item => ({
+          product_id: item.id,
+          name: item.name,
+          price: item.price,
+          quantity: item.quantity,
+          image_url: item.image_url,
+        })),
+        coupon_code: appliedCoupon?.code,
+        shipping_address: shippingAddress,
+      })
+      clearCart()
+      success('Order placed!', 'Your order has been confirmed.')
+      setShowCheckout(false)
+    } catch (err) {
+      toastError('Checkout failed', err.message)
+    }
     setLoading(false)
   }
 
@@ -77,11 +98,10 @@ export default function Cart() {
     <PageTransition>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
         <FadeInView><h1 className="text-3xl font-black text-slate-900 mb-8">Shopping Cart</h1></FadeInView>
-
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2">
             <StaggerContainer className="space-y-3">
-              {cart.map((item) => (
+              {cart.map(item => (
                 <StaggerItem key={item.id}>
                   <motion.div layout className="bg-white rounded-2xl border border-slate-100 p-4 sm:p-5 flex gap-4 hover:shadow-lg hover:border-slate-200 transition-all">
                     <Link to={`/product/${item.id}`} className="w-20 h-20 sm:w-24 sm:h-24 bg-slate-50 rounded-xl overflow-hidden flex-shrink-0">
@@ -139,6 +159,9 @@ export default function Cart() {
 
                 {showCheckout ? (
                   <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="space-y-3">
+                    <input value={customerName} onChange={e => setCustomerName(e.target.value)} placeholder="Full name" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+                    <input value={customerEmail} onChange={e => setCustomerEmail(e.target.value)} placeholder="Email" type="email" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
+                    <input value={customerPhone} onChange={e => setCustomerPhone(e.target.value)} placeholder="Phone" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
                     <input value={shippingAddress.street} onChange={e => setShippingAddress({...shippingAddress, street: e.target.value})} placeholder="Street address" className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
                     <div className="grid grid-cols-3 gap-2">
                       <input value={shippingAddress.city} onChange={e => setShippingAddress({...shippingAddress, city: e.target.value})} placeholder="City" className="px-3 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none" />
